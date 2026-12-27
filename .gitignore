@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large intermediate / raw PDF & image artifacts
+data/images/
+data/raw/*.pdf
+data/raw/**/*.pdf
