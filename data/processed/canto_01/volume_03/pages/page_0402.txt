@@ -1,0 +1,26 @@
+Sanskrit Pronunciation Guide
+
+*Vowels*
+
+अ a   आ ā   इ i   ई ī   उ u   ऊ ū   ऋ ṛ   ॠ ṝ
+लृ ḷ   ए e   ऐ ai   ओ o   औ au
+
+ं ṁ (*anusvāra*)        ः ḥ (*visarga*)
+
+*Consonants*
+
+Gutturals:	क ka		ख kha		ग ga		घ gha		ङṅa
+Palatals:	च ca		छ cha		ज ja		झ jha		ञ ña
+Cerebrals:	ट ṭa		ठ ṭha		ड ḍa		ढ ḍha		ण ṇa
+Dentals:	त ta		थ tha		द da		ध dha		न na
+Labials:	प pa		फ pha		ब ba		ভ bha		म ma
+Semivowels:	य ya		र ra		ल la		व va
+Sibilants:	श śa		ष ṣa		स sa
+Aspirate:	ह ha		ऽ = ' (*avagraha*) - the apostrophe
+
+**The vowels above should be pronounced as follows:**
+**a** – like the *a* in organ or the *u* in but.
+**ā** – like the *ā* in far but held twice as long as *a*.
+**i** – like the *i* in pin.
+**ī** – like the *ī* in pique but held twice as long as *i*.
+**u** – like the *u* in push.

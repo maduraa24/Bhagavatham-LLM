@@ -1,0 +1,557 @@
+{
+  "canto": 1,
+  "volume": 3,
+  "source_pdf": "volume_03.pdf",
+  "total_pdf_pages": 471,
+  "successfully_processed_pages": 430,
+  "pages_requiring_ocr": 471,
+  "pages_with_extraction_failures": 41,
+  "failed_page_numbers": [
+    71,
+    144,
+    146,
+    149,
+    154,
+    155,
+    157,
+    159,
+    163,
+    165,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    177,
+    204,
+    209,
+    219,
+    240,
+    271,
+    275,
+    277,
+    288,
+    311,
+    315,
+    347,
+    356,
+    372,
+    384,
+    444,
+    459,
+    461,
+    462,
+    463,
+    467,
+    468,
+    469,
+    470,
+    471
+  ],
+  "missing_page_numbers": [
+    71,
+    144,
+    146,
+    149,
+    154,
+    155,
+    157,
+    159,
+    163,
+    165,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    177,
+    204,
+    209,
+    219,
+    240,
+    271,
+    275,
+    277,
+    288,
+    311,
+    315,
+    347,
+    356,
+    372,
+    384,
+    444,
+    459,
+    461,
+    462,
+    463,
+    467,
+    468,
+    469,
+    470,
+    471
+  ],
+  "all_pages_accounted_for": false,
+  "total_records": 360,
+  "record_counts_by_type": {
+    "cover": 1,
+    "portrait": 1,
+    "illustration": 14,
+    "title_page": 1,
+    "invocation": 1,
+    "front_matter": 3,
+    "table_of_contents": 5,
+    "chapter_heading": 7,
+    "verse": 286,
+    "page_content": 41
+  },
+  "introductory_records": 12,
+  "chapter_records": 7,
+  "chapters_detected": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "verse_records": 286,
+  "illustration_records": 14,
+  "images_extracted_unique": 729,
+  "image_placements_total": 1097,
+  "image_duplicates_skipped": 0,
+  "image_fragments_skipped": 368,
+  "invalid_image_page_refs": [],
+  "plate_captions_linked": 16,
+  "sanskrit_devanagari_chars": 26373,
+  "iast_diacritic_chars": 26884,
+  "duplicate_verses": [
+    {
+      "chapter": 19,
+      "verse": "30",
+      "count": 2
+    }
+  ],
+  "incomplete_verses_count": 8,
+  "incomplete_verses": [
+    {
+      "chapter": 13,
+      "verse": "37",
+      "pdf_page": 70,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 15,
+      "verse": "30",
+      "pdf_page": 171,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 16,
+      "verse": "8",
+      "pdf_page": 208,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 16,
+      "verse": "17",
+      "pdf_page": 218,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 17,
+      "verse": "33",
+      "pdf_page": 276,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 18,
+      "verse": "21",
+      "pdf_page": 314,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 18,
+      "verse": "24",
+      "pdf_page": 318,
+      "missing_fields": [
+        "sanskrit",
+        "transliteration",
+        "translation"
+      ]
+    },
+    {
+      "chapter": 19,
+      "verse": "29",
+      "pdf_page": 379,
+      "missing_fields": [
+        "transliteration",
+        "translation"
+      ]
+    }
+  ],
+  "pages_with_ocr_warnings_count": 57,
+  "pages_with_ocr_warnings": [
+    {
+      "pdf_page": 17,
+      "warnings": [
+        "very_short_text (17 chars)"
+      ]
+    },
+    {
+      "pdf_page": 42,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ర' (U+0C30 x1), 'ు' (U+0C41 x1), 'ణ' (U+0C23 x1)"
+      ]
+    },
+    {
+      "pdf_page": 67,
+      "warnings": [
+        "unexpected_script_or_symbol: '●' (U+25CF x1)"
+      ]
+    },
+    {
+      "pdf_page": 71,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 94,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ந' (U+0BA8 x1), 'ு' (U+0BC1 x1)"
+      ]
+    },
+    {
+      "pdf_page": 144,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 146,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 149,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 154,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 155,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 157,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 159,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 161,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ம' (U+0BAE x1)"
+      ]
+    },
+    {
+      "pdf_page": 162,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ূ' (U+09C2 x1)"
+      ]
+    },
+    {
+      "pdf_page": 163,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 165,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 166,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 168,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 170,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 172,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 174,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 176,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 177,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 204,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 205,
+      "warnings": [
+        "unexpected_script_or_symbol: '੍' (U+0A4D x1), 'ਰ' (U+0A30 x1), 'ਕ' (U+0A15 x1), 'ੋ' (U+0A4B x1), 'ਸ' (U+0A38 x1)"
+      ]
+    },
+    {
+      "pdf_page": 209,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 219,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 240,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 246,
+      "warnings": [
+        "unexpected_script_or_symbol: 'র' (U+09B0 x1), 'ণ' (U+09A3 x1), 'ে' (U+09C7 x1)"
+      ]
+    },
+    {
+      "pdf_page": 251,
+      "warnings": [
+        "unexpected_script_or_symbol: 'м' (U+043C x1), 'и' (U+0438 x1)"
+      ]
+    },
+    {
+      "pdf_page": 271,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 275,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 277,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 284,
+      "warnings": [
+        "unexpected_script_or_symbol: 'َ' (U+064E x1), 'ر' (U+0631 x1), 'ا' (U+0627 x1)"
+      ]
+    },
+    {
+      "pdf_page": 288,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 311,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 315,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 323,
+      "warnings": [
+        "unexpected_script_or_symbol: 'у' (U+0443 x1), 'д' (U+0434 x1)"
+      ]
+    },
+    {
+      "pdf_page": 347,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 349,
+      "warnings": [
+        "unexpected_script_or_symbol: '்' (U+0BCD x1), 'ய' (U+0BAF x1), 'ঃ' (U+0983 x1)"
+      ]
+    },
+    {
+      "pdf_page": 356,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 372,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 379,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ν' (U+03BD x2), 'в' (U+0432 x1)"
+      ]
+    },
+    {
+      "pdf_page": 384,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 402,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ভ' (U+09AD x1)"
+      ]
+    },
+    {
+      "pdf_page": 405,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ʰ' (U+02B0 x1)"
+      ]
+    },
+    {
+      "pdf_page": 444,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 453,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ָ' (U+05B8 x1)"
+      ]
+    },
+    {
+      "pdf_page": 459,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 461,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 462,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 463,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 467,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 468,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 469,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 470,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 471,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    }
+  ],
+  "records_requiring_manual_verification": 66,
+  "total_tokens_logged": {
+    "input": 635356,
+    "output": 273805
+  }
+}
