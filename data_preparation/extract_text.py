@@ -141,6 +141,8 @@ def sync_existing_txt_checkpoints(
     records: dict[int, dict],
     source_pdf_name: str,
     default_model: str,
+    canto: int = 1,
+    volume: int = 1,
 ) -> int:
     """Ingest pre-existing page_XXXX.txt checkpoints into JSONL without re-calling the API."""
     added = 0
@@ -154,8 +156,8 @@ def sync_existing_txt_checkpoints(
         if not raw_text.strip():
             continue
         records[p] = {
-            "canto": 1,
-            "volume": 1,
+            "canto": canto,
+            "volume": volume,
             "source_pdf": source_pdf_name,
             "pdf_page": p,
             "source_image": (image_dir / f"page_{p:04d}.png").as_posix(),
@@ -241,6 +243,8 @@ def extract_page_with_retry(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Transcribe rendered PDF page PNGs with Gemini Vision.")
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Source PDF (used with --all to detect page count).")
+    parser.add_argument("--canto", type=int, default=1, help="Canto number for metadata (default: 1).")
+    parser.add_argument("--volume", type=int, default=1, help="Volume number for metadata (default: 1).")
     parser.add_argument("--image-dir", type=Path, default=DEFAULT_IMAGE_DIR, help="Directory with page_XXXX.png files.")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for per-page .txt files.")
     parser.add_argument("--jsonl", type=Path, default=DEFAULT_JSONL, help="Intermediate JSONL checkpoint path.")
@@ -289,6 +293,8 @@ def main() -> None:
         records=records,
         source_pdf_name=args.pdf.name,
         default_model=model,
+        canto=args.canto,
+        volume=args.volume,
     )
     if synced and not args.dry_run:
         write_jsonl_records(args.jsonl, records)
@@ -376,8 +382,8 @@ def main() -> None:
             out_path.write_text(text + "\n", encoding="utf-8")
             with lock:
                 records[page_num] = {
-                    "canto": 1,
-                    "volume": 1,
+                    "canto": args.canto,
+                    "volume": args.volume,
                     "source_pdf": args.pdf.name,
                     "pdf_page": page_num,
                     "source_image": img_path.as_posix(),
@@ -398,8 +404,8 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             with lock:
                 records[page_num] = {
-                    "canto": 1,
-                    "volume": 1,
+                    "canto": args.canto,
+                    "volume": args.volume,
                     "source_pdf": args.pdf.name,
                     "pdf_page": page_num,
                     "source_image": img_path.as_posix(),

@@ -114,6 +114,8 @@ def extract_embedded_images(
     embedded_dir: Path,
     metadata_out: Path,
     page_numbers: list[int],
+    canto: int = 1,
+    volume: int = 1,
     min_dim: int = DEFAULT_MIN_DIM,
     overwrite: bool = False,
 ) -> dict:
@@ -168,8 +170,8 @@ def extract_embedded_images(
                     image_type = "illustration_or_crop"
 
                 entry: dict = {
-                    "canto": 1,
-                    "volume": 1,
+                    "canto": canto,
+                    "volume": volume,
                     "source_pdf": pdf_path.name,
                     "pdf_page": page_num,
                     "image_index_on_page": idx,
@@ -244,6 +246,8 @@ def extract_embedded_images(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Render PDF pages to PNG images and/or extract embedded images.")
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Path to source PDF.")
+    parser.add_argument("--canto", type=int, default=1, help="Canto number for metadata (default: 1).")
+    parser.add_argument("--volume", type=int, default=1, help="Volume number for metadata (default: 1).")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for rendered page PNGs.")
     parser.add_argument("--embedded-dir", type=Path, default=DEFAULT_EMBEDDED_DIR, help="Output directory for embedded images.")
     parser.add_argument("--metadata-out", type=Path, default=DEFAULT_METADATA_OUT, help="Path for image_metadata.json.")
@@ -292,6 +296,8 @@ def main() -> None:
             embedded_dir=args.embedded_dir,
             metadata_out=args.metadata_out,
             page_numbers=page_numbers,
+            canto=args.canto,
+            volume=args.volume,
             min_dim=args.min_dim,
             overwrite=args.overwrite,
         )

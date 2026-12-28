@@ -279,7 +279,13 @@ def clean_page_record(rec: dict) -> dict:
     }
 
 
-def load_source_records(input_jsonl: Path, pages_dir: Path) -> list[dict]:
+def load_source_records(
+    input_jsonl: Path,
+    pages_dir: Path,
+    canto: int = 1,
+    volume: int = 1,
+    source_pdf: str = "volume_01.pdf",
+) -> list[dict]:
     """Load extracted records from JSONL, falling back to per-page .txt files."""
     by_page: dict[int, dict] = {}
     if input_jsonl.exists():
@@ -297,9 +303,9 @@ def load_source_records(input_jsonl: Path, pages_dir: Path) -> list[dict]:
                 continue
             p = int(m.group(1))
             by_page[p] = {
-                "canto": 1,
-                "volume": 1,
-                "source_pdf": "volume_01.pdf",
+                "canto": canto,
+                "volume": volume,
+                "source_pdf": source_pdf,
                 "pdf_page": p,
                 "raw_text": txt_path.read_text(encoding="utf-8"),
                 "status": "ok",
@@ -316,9 +322,18 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT_JSONL, help="Input pages.jsonl path.")
     parser.add_argument("--pages-dir", type=Path, default=DEFAULT_PAGES_DIR, help="Fallback dir with page_XXXX.txt.")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_JSONL, help="Output cleaned_pages.jsonl path.")
+    parser.add_argument("--canto", type=int, default=1, help="Canto number fallback (default: 1).")
+    parser.add_argument("--volume", type=int, default=1, help="Volume number fallback (default: 1).")
+    parser.add_argument("--source-pdf", type=str, default="volume_01.pdf", help="Source PDF filename fallback.")
     args = parser.parse_args()
 
-    source_records = load_source_records(args.input, args.pages_dir)
+    source_records = load_source_records(
+        args.input,
+        args.pages_dir,
+        canto=args.canto,
+        volume=args.volume,
+        source_pdf=args.source_pdf,
+    )
     if not source_records:
         raise SystemExit(f"ERROR: No extracted page records found at {args.input} or {args.pages_dir}")
 

@@ -34,9 +34,9 @@ WORD_TO_NUM = {
     "nineteen": 19, "twenty": 20,
 }
 
-CHAPTER_HDR_RE = re.compile(r"^\s*(?:##\s*)?CHAPTER\s+([A-Z]+|\d+)\s*$", re.IGNORECASE)
-TEXT_HDR_RE = re.compile(r"^\s*(?:###\s*)?TEXT\s+(\d+(?:\s*[-–]\s*\d+)?)\s*$", re.IGNORECASE)
-SECTION_HDR_RE = re.compile(r"^\s*(?:####\s*)?(TRANSLATION|PURPORT|SYNONYMS|TRANSLITERATION|DEVANAGARI|SANSKRIT)\s*:?\s*$", re.IGNORECASE)
+CHAPTER_HDR_RE = re.compile(r"^\s*[#*_]*\s*CHAPTER\s+([A-Z]+|\d+)\s*[*_]*\s*$", re.IGNORECASE)
+TEXT_HDR_RE = re.compile(r"^\s*[#*_]*\s*TEXTS?\s+(\d+(?:\s*[-–]\s*\d+)?)\s*[.*_]*\s*$", re.IGNORECASE)
+SECTION_HDR_RE = re.compile(r"^\s*[#*_]*\s*(TRANSLATION|PURPORT|SYNONYMS|TRANSLITERATION|DEVANAGARI|SANSKRIT)\s*:?\s*[*_]*\s*$", re.IGNORECASE)
 PLATE_RE = re.compile(r"\bplate\s+\d+\b", re.IGNORECASE)
 IAST_CHARS = set("āīūṛṝḷḹṃṁḥśṣṇṭḍñṅĀĪŪṚṜḶḸṂṀḤŚṢṆṬḌÑṄ")
 
@@ -59,6 +59,8 @@ def parse_chapter_num(token: str) -> int | None:
 
 def make_record(
     *,
+    canto: int = CANTO,
+    volume: int = VOLUME,
     chapter: int | None = None,
     verse: str | None = None,
     content_type: str = "page_content",
@@ -76,8 +78,8 @@ def make_record(
     ocr_warnings: list[str] | None = None,
 ) -> dict:
     return {
-        "canto": CANTO,
-        "volume": VOLUME,
+        "canto": canto,
+        "volume": volume,
         "chapter": chapter,
         "verse": verse,
         "content_type": content_type,
@@ -136,7 +138,7 @@ def classify_front_matter_page(text: str, page_num: int) -> str:
         return "introduction"
     if page_num in (2, 3, 4) and len(text) < 350:
         return "portrait"
-    if page_num == 12 and len(text) < 120:
+    if len(text.strip()) < 80 and ("śrīmad" in low or "srimad" in low) and "bhāgavatam" in low.replace("bhagavatam", "bhāgavatam"):
         return "title_page"
     return "front_matter"
 
@@ -169,10 +171,15 @@ def build_records(
     cleaned_pages: list[dict],
     images_by_page: dict[int, list[str]],
     source_pdf_name: str,
+    canto: int = CANTO,
+    volume: int = VOLUME,
 ) -> tuple[list[dict], dict[int, str]]:
     """Parse all cleaned pages in order into structured dataset records."""
     records: list[dict] = []
     plate_captions: dict[int, str] = {}
+
+    def new_rec(**kwargs) -> dict:
+        return make_record(canto=canto, volume=volume, source_pdf=source_pdf_name, **kwargs)
 
     current_chapter: int | None = None
     current_chapter_title: str | None = None
@@ -189,12 +196,11 @@ def build_records(
 
         # Handle blank/failed page explicitly (never silently drop!)
         if not text:
-            rec = make_record(
+            rec = new_rec(
                 chapter=current_chapter,
                 content_type="page_content",
                 section_title=current_chapter_title,
                 raw_text="",
-                source_pdf=source_pdf_name,
                 pdf_page=page_num,
                 printed_page=printed_page,
                 image_files=page_images,
@@ -206,12 +212,11 @@ def build_records(
         # Handle standalone illustration plate pages anywhere in the book WITHOUT breaking active_verse!
         if is_plate_page(text):
             plate_captions[page_num] = text
-            rec = make_record(
+            rec = new_rec(
                 chapter=current_chapter,
                 content_type="illustration",
                 section_title="Illustration Plate",
                 raw_text=text,
-                source_pdf=source_pdf_name,
                 pdf_page=page_num,
                 printed_page=printed_page,
                 image_files=page_images,
@@ -224,9 +229,10 @@ def build_records(
         has_chapter_hdr = any(CHAPTER_HDR_RE.match(ln.strip()) for ln in text.splitlines())
         has_text_hdr = any(TEXT_HDR_RE.match(ln.strip()) for ln in text.splitlines())
         has_section_hdr = any(SECTION_HDR_RE.match(ln.strip()) for ln in text.splitlines())
+        is_toc_page_now = "table of contents" in text.lower()
         is_toc_chapter_list = (
             current_chapter is None
-            and front_mode == "table_of_contents"
+            and (front_mode == "table_of_contents" or is_toc_page_now)
             and not has_text_hdr
             and not has_section_hdr
         )
@@ -251,12 +257,11 @@ def build_records(
             elif ctype == "front_matter" and front_mode:
                 ctype = front_mode
 
-            rec = make_record(
+            rec = new_rec(
                 content_type=ctype,
                 section_title=ctype.replace("_", " ").title(),
                 sanskrit=text if ctype == "invocation" and has_devanagari(text) else None,
                 raw_text=text,
-                source_pdf=source_pdf_name,
                 pdf_page=page_num,
                 printed_page=printed_page,
                 image_files=page_images,
@@ -284,12 +289,11 @@ def build_records(
                     assign_unlabeled_verse_block(active_verse, chunk)
             else:
                 records.append(
-                    make_record(
+                    new_rec(
                         chapter=current_chapter,
                         content_type="page_content",
                         section_title=current_chapter_title,
                         raw_text=chunk,
-                        source_pdf=source_pdf_name,
                         pdf_page=page_num,
                         printed_page=printed_page,
                         image_files=page_images,
@@ -316,16 +320,28 @@ def build_records(
                 while j < len(lines) and not lines[j].strip():
                     j += 1
                 if j < len(lines) and not TEXT_HDR_RE.match(lines[j].strip()):
-                    title = lines[j].strip()
+                    title = lines[j].strip().strip("*_").strip()
                     i = j
+                    # Handle two-line chapter titles (e.g. "*Prayers by Queen Kuntī*" / "*and Parīkṣit Saved*")
+                    k = i + 1
+                    while k < len(lines) and not lines[k].strip():
+                        k += 1
+                    if (
+                        k < len(lines)
+                        and not TEXT_HDR_RE.match(lines[k].strip())
+                        and not SECTION_HDR_RE.match(lines[k].strip())
+                        and not has_devanagari(lines[k])
+                        and len(lines[k].strip()) <= 50
+                    ):
+                        title = f"{title} {lines[k].strip().strip('*_').strip()}"
+                        i = k
                 current_chapter_title = title
                 records.append(
-                    make_record(
+                    new_rec(
                         chapter=current_chapter,
                         content_type="chapter_heading",
                         section_title=title or f"Chapter {current_chapter}",
                         raw_text=f"CHAPTER {m_ch.group(1)}" + (f"\n{title}" if title else ""),
-                        source_pdf=source_pdf_name,
                         pdf_page=page_num,
                         printed_page=printed_page,
                         image_files=page_images,
@@ -339,13 +355,12 @@ def build_records(
             if m_tx:
                 flush_buffer()
                 verse_num = re.sub(r"\s+", "", m_tx.group(1)).replace("–", "-")
-                active_verse = make_record(
+                active_verse = new_rec(
                     chapter=current_chapter,
                     verse=verse_num,
                     content_type="verse",
                     section_title=current_chapter_title,
                     raw_text=None,
-                    source_pdf=source_pdf_name,
                     pdf_page=page_num,
                     printed_page=printed_page,
                     image_files=list(page_images),
@@ -383,6 +398,9 @@ def validate_and_report(
     total_pdf_pages: int,
     image_meta: dict,
     plate_captions: dict[int, str],
+    canto: int = CANTO,
+    volume: int = VOLUME,
+    source_pdf_name: str = DEFAULT_PDF.name,
 ) -> dict:
     """Run Phase 5 quality checks and build extraction_report.json."""
     processed_pages = sorted({r["pdf_page"] for r in cleaned_pages if r.get("status") == "ok" and (r.get("cleaned_text") or "").strip()})
@@ -445,9 +463,9 @@ def validate_and_report(
     ]
 
     report = {
-        "canto": CANTO,
-        "volume": VOLUME,
-        "source_pdf": DEFAULT_PDF.name,
+        "canto": canto,
+        "volume": volume,
+        "source_pdf": source_pdf_name,
         "total_pdf_pages": total_pdf_pages,
         "successfully_processed_pages": len(processed_pages),
         "pages_requiring_ocr": total_pdf_pages,
@@ -490,9 +508,11 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Build volume_01.json, enriched image_metadata.json, and extraction_report.json.")
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Source PDF path (read-only page count).")
+    parser.add_argument("--canto", type=int, default=CANTO, help="Canto number for metadata (default: 1).")
+    parser.add_argument("--volume", type=int, default=VOLUME, help="Volume number for metadata (default: 1).")
     parser.add_argument("--cleaned", type=Path, default=DEFAULT_CLEANED_JSONL, help="Cleaned page JSONL.")
     parser.add_argument("--image-meta", type=Path, default=DEFAULT_IMAGE_META, help="image_metadata.json path.")
-    parser.add_argument("--output", type=Path, default=DEFAULT_DATASET_OUT, help="Final volume_01.json path.")
+    parser.add_argument("--output", type=Path, default=DEFAULT_DATASET_OUT, help="Final dataset JSON path.")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT_OUT, help="Final extraction_report.json path.")
     args = parser.parse_args()
 
@@ -521,7 +541,13 @@ def main() -> None:
         if im.get("saved_file") and not im.get("is_duplicate"):
             images_by_page.setdefault(im["pdf_page"], []).append(im["saved_file"])
 
-    records, plate_captions = build_records(cleaned_pages, images_by_page, args.pdf.name)
+    records, plate_captions = build_records(
+        cleaned_pages,
+        images_by_page,
+        args.pdf.name,
+        canto=args.canto,
+        volume=args.volume,
+    )
 
     # Enrich image_metadata.json with verified OCR captions (never invent!)
     for im in image_meta.get("images", []):
@@ -542,6 +568,9 @@ def main() -> None:
         total_pdf_pages=total_pdf_pages,
         image_meta=image_meta,
         plate_captions=plate_captions,
+        canto=args.canto,
+        volume=args.volume,
+        source_pdf_name=args.pdf.name,
     )
     args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 

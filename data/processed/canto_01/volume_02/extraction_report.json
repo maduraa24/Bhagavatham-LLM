@@ -1,0 +1,157 @@
+{
+  "canto": 1,
+  "volume": 2,
+  "source_pdf": "volume_02.pdf",
+  "total_pdf_pages": 308,
+  "successfully_processed_pages": 307,
+  "pages_requiring_ocr": 308,
+  "pages_with_extraction_failures": 1,
+  "failed_page_numbers": [
+    65
+  ],
+  "missing_page_numbers": [
+    65
+  ],
+  "all_pages_accounted_for": false,
+  "total_records": 232,
+  "record_counts_by_type": {
+    "cover": 1,
+    "portrait": 1,
+    "illustration": 13,
+    "title_page": 1,
+    "invocation": 1,
+    "front_matter": 3,
+    "table_of_contents": 4,
+    "chapter_heading": 5,
+    "verse": 202,
+    "page_content": 1
+  },
+  "introductory_records": 11,
+  "chapter_records": 5,
+  "chapters_detected": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "verse_records": 202,
+  "illustration_records": 13,
+  "images_extracted_unique": 506,
+  "image_placements_total": 711,
+  "image_duplicates_skipped": 0,
+  "image_fragments_skipped": 205,
+  "invalid_image_page_refs": [],
+  "plate_captions_linked": 15,
+  "sanskrit_devanagari_chars": 17765,
+  "iast_diacritic_chars": 14764,
+  "duplicate_verses": [
+    {
+      "chapter": 10,
+      "verse": "14",
+      "count": 2
+    }
+  ],
+  "incomplete_verses_count": 3,
+  "incomplete_verses": [
+    {
+      "chapter": 9,
+      "verse": "37",
+      "pdf_page": 138,
+      "missing_fields": [
+        "transliteration"
+      ]
+    },
+    {
+      "chapter": 10,
+      "verse": "13",
+      "pdf_page": 172,
+      "missing_fields": [
+        "transliteration",
+        "translation"
+      ]
+    },
+    {
+      "chapter": 10,
+      "verse": "14",
+      "pdf_page": 173,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    }
+  ],
+  "pages_with_ocr_warnings_count": 11,
+  "pages_with_ocr_warnings": [
+    {
+      "pdf_page": 16,
+      "warnings": [
+        "very_short_text (17 chars)"
+      ]
+    },
+    {
+      "pdf_page": 25,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ુ' (U+0AC1 x1), 'ં' (U+0A82 x1)"
+      ]
+    },
+    {
+      "pdf_page": 33,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ִ' (U+05B4 x1)"
+      ]
+    },
+    {
+      "pdf_page": 57,
+      "warnings": [
+        "unexpected_script_or_symbol: '●' (U+25CF x1)"
+      ]
+    },
+    {
+      "pdf_page": 65,
+      "warnings": [
+        "extraction_failed_or_empty (status=failed)"
+      ]
+    },
+    {
+      "pdf_page": 110,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ẏ' (U+1E8F x1)"
+      ]
+    },
+    {
+      "pdf_page": 125,
+      "warnings": [
+        "unexpected_script_or_symbol: 'δ' (U+03B4 x1)"
+      ]
+    },
+    {
+      "pdf_page": 168,
+      "warnings": [
+        "unexpected_script_or_symbol: 'প' (U+09AA x1), 'ু' (U+09C1 x1), 'র' (U+09B0 x1), 'ে' (U+09C7 x1)"
+      ]
+    },
+    {
+      "pdf_page": 208,
+      "warnings": [
+        "unexpected_script_or_symbol: 'َ' (U+064E x1), 'م' (U+0645 x1)"
+      ]
+    },
+    {
+      "pdf_page": 215,
+      "warnings": [
+        "unexpected_script_or_symbol: 'р' (U+0440 x1), 'е' (U+0435 x1), 'н' (U+043D x2), 'о' (U+043E x1), 'с' (U+0441 x1)"
+      ]
+    },
+    {
+      "pdf_page": 258,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ಿ' (U+0CBF x2), 'ದ' (U+0CA6 x1), 'ವ' (U+0CB5 x1)"
+      ]
+    }
+  ],
+  "records_requiring_manual_verification": 19,
+  "total_tokens_logged": {
+    "input": 464379,
+    "output": 164462
+  }
+}
