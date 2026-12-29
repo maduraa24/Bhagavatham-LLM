@@ -1,0 +1,615 @@
+{
+  "canto": 2,
+  "volume": 1,
+  "source_pdf": "volume_01.pdf",
+  "total_pdf_pages": 368,
+  "successfully_processed_pages": 368,
+  "pages_requiring_ocr": 368,
+  "pages_with_extraction_failures": 0,
+  "failed_page_numbers": [],
+  "missing_page_numbers": [],
+  "all_pages_accounted_for": true,
+  "total_records": 232,
+  "record_counts_by_type": {
+    "cover": 1,
+    "invocation": 1,
+    "front_matter": 33,
+    "chapter_heading": 6,
+    "page_content": 2,
+    "verse": 189
+  },
+  "introductory_records": 35,
+  "chapter_records": 6,
+  "chapters_detected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "verse_records": 189,
+  "illustration_records": 0,
+  "images_extracted_unique": 508,
+  "image_placements_total": 635,
+  "image_duplicates_skipped": 0,
+  "image_fragments_skipped": 127,
+  "invalid_image_page_refs": [],
+  "plate_captions_linked": 1,
+  "sanskrit_devanagari_chars": 17056,
+  "iast_diacritic_chars": 12990,
+  "duplicate_verses": [
+    {
+      "chapter": 2,
+      "verse": "35",
+      "count": 2
+    }
+  ],
+  "incomplete_verses_count": 20,
+  "incomplete_verses": [
+    {
+      "chapter": 2,
+      "verse": "30",
+      "pdf_page": 144,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 2,
+      "verse": "34",
+      "pdf_page": 153,
+      "missing_fields": [
+        "translation"
+      ]
+    },
+    {
+      "chapter": 2,
+      "verse": "35",
+      "pdf_page": 154,
+      "missing_fields": [
+        "sanskrit",
+        "transliteration"
+      ]
+    },
+    {
+      "chapter": 3,
+      "verse": "20",
+      "pdf_page": 190,
+      "missing_fields": [
+        "transliteration"
+      ]
+    },
+    {
+      "chapter": 4,
+      "verse": "25",
+      "pdf_page": 252,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 5,
+      "verse": "20",
+      "pdf_page": 277,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 5,
+      "verse": "39",
+      "pdf_page": 301,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "9",
+      "pdf_page": 314,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "12",
+      "pdf_page": 317,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "19",
+      "pdf_page": 324,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "20",
+      "pdf_page": 326,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "26",
+      "pdf_page": 335,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "29",
+      "pdf_page": 339,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "30",
+      "pdf_page": 340,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "33",
+      "pdf_page": 343,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "35",
+      "pdf_page": 347,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "36",
+      "pdf_page": 349,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "37",
+      "pdf_page": 352,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "38",
+      "pdf_page": 354,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    },
+    {
+      "chapter": 6,
+      "verse": "39",
+      "pdf_page": 356,
+      "missing_fields": [
+        "sanskrit"
+      ]
+    }
+  ],
+  "pages_with_ocr_warnings_count": 53,
+  "pages_with_ocr_warnings": [
+    {
+      "pdf_page": 1,
+      "warnings": [
+        "very_short_text (17 chars)"
+      ]
+    },
+    {
+      "pdf_page": 55,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 73,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ാ' (U+0D3E x1), 'ര' (U+0D30 x1)"
+      ]
+    },
+    {
+      "pdf_page": 81,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ι' (U+03B9 x1), 'χ' (U+03C7 x1)"
+      ]
+    },
+    {
+      "pdf_page": 101,
+      "warnings": [
+        "unexpected_script_or_symbol: 'দ' (U+09A6 x1), 'ৌ' (U+09CC x1)"
+      ]
+    },
+    {
+      "pdf_page": 122,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ি' (U+09BF x2), 'র' (U+09B0 x2), '্' (U+09CD x1), 'ব' (U+09AC x1), 'ম' (U+09AE x1)"
+      ]
+    },
+    {
+      "pdf_page": 144,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 147,
+      "warnings": [
+        "unexpected_script_or_symbol: 'জ' (U+099C x1)"
+      ]
+    },
+    {
+      "pdf_page": 149,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 167,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ṟ' (U+1E5F x2)"
+      ]
+    },
+    {
+      "pdf_page": 191,
+      "warnings": [
+        "unexpected_script_or_symbol: 'م' (U+0645 x1), 'ا' (U+0627 x1), 'ر' (U+0631 x1)"
+      ]
+    },
+    {
+      "pdf_page": 214,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ര' (U+0D30 x1), 'ോ' (U+0D4B x1)"
+      ]
+    },
+    {
+      "pdf_page": 226,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 235,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x3), '\\x8b' (U+008B x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 243,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 252,
+      "warnings": [
+        "unexpected_script_or_symbol: '«' (U+00AB x1), '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 263,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 274,
+      "warnings": [
+        "unexpected_script_or_symbol: '\\x94' (U+0094 x4), '§' (U+00A7 x3), '\\x95' (U+0095 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 277,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x4)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 278,
+      "warnings": [
+        "unexpected_script_or_symbol: 'ُ' (U+064F x1)"
+      ]
+    },
+    {
+      "pdf_page": 279,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 296,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 299,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 301,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 307,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 314,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 317,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 319,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x6)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 323,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 324,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 325,
+      "warnings": [
+        "unexpected_script_or_symbol: '\\x9f' (U+009F x1), '\\xa0' (U+00A0 x3), '¡' (U+00A1 x1), '¢' (U+00A2 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 326,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 327,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 329,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x12)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 331,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 333,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 335,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x2), '«' (U+00AB x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 336,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 339,
+      "warnings": [
+        "unexpected_script_or_symbol: '«' (U+00AB x1), '§' (U+00A7 x2)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 340,
+      "warnings": [
+        "unexpected_script_or_symbol: '«' (U+00AB x1), '§' (U+00A7 x3)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 343,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 346,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 347,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 349,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 351,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 352,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 354,
+      "warnings": [
+        "unexpected_script_or_symbol: '\\x84' (U+0084 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 356,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 357,
+      "warnings": [
+        "unexpected_script_or_symbol: '§' (U+00A7 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 360,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 362,
+      "warnings": [
+        "unexpected_script_or_symbol: '\\x92' (U+0092 x1), '\\x93' (U+0093 x1), '\\x94' (U+0094 x1), '\\x95' (U+0095 x3)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 365,
+      "warnings": [
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    },
+    {
+      "pdf_page": 367,
+      "warnings": [
+        "unexpected_script_or_symbol: '\\x80' (U+0080 x1), '\\x81' (U+0081 x1), '§' (U+00A7 x4), '\\x82' (U+0082 x1)",
+        "embedded_clearscan_fallback_needs_ocr_review"
+      ]
+    }
+  ],
+  "records_requiring_manual_verification": 62,
+  "total_tokens_logged": {
+    "input": 479683,
+    "output": 164618
+  },
+  "pages_gemini_vision": 325,
+  "pages_embedded_fallback": 43,
+  "embedded_fallback_page_numbers": [
+    55,
+    144,
+    149,
+    226,
+    235,
+    243,
+    252,
+    263,
+    274,
+    277,
+    279,
+    296,
+    299,
+    301,
+    307,
+    314,
+    317,
+    319,
+    323,
+    324,
+    325,
+    326,
+    327,
+    329,
+    331,
+    333,
+    335,
+    336,
+    339,
+    340,
+    343,
+    346,
+    347,
+    349,
+    351,
+    352,
+    354,
+    356,
+    357,
+    360,
+    362,
+    365,
+    367
+  ],
+  "fallback_note": "43 pages hit FinishReason.RECITATION on Gemini API (gemini-3.5-flash-lite and gemini-3.1-flash-lite; 503/504 on gemini-3.5..3.8-flash; 404 on gemini-2.5-*). Their embedded ClearScan PDF text layer was preserved as a flagged fallback so no page is missing or discarded. Re-run OCR on embedded_fallback_page_numbers when a Vision/OCR engine without recitation blocking is available."
+}
